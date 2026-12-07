@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "jira": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-devtools/jira@latest"
+      ],
+      "env": {
+        "JIRA_URL": "${JIRA_URL}",
+        "JIRA_API_MAIL": "${JIRA_EMAIL}",
+        "JIRA_API_KEY": "${JIRA_API_TOKEN}"
+      },
+      "description": "Jira MCP server for fetching issues and stories"
+    }
+  }
+}
