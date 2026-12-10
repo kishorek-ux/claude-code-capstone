@@ -7,11 +7,11 @@ This repository has two parts:
 ## Application context and technology stack
 - MealMap is a learning capstone simulation. All menu items, restaurants, and other data are fictional sample data.
 - Frontend: React and TypeScript (`react`, `react-dom`, `typescript`). Vite is used for development and build (`npm run dev`, `npm run build`).
-- Styling: CSS for a responsive UI and animations is planned. No CSS files or animations exist in `src/` yet, so do not describe them as implemented.
+- Styling: a single stylesheet, `src/styles/app.css`, provides the responsive layout, transitions, a spinner animation, and a `prefers-reduced-motion` block. Follow `.claude/rules/styles.md`.
 - Data: the menu is a local JSON file (`src/data/catalog.json`). Cart state uses `sessionStorage` through `src/state/sessionStore.ts`, with a fallback when storage is unavailable.
 - Testing: Vitest with jsdom and React Testing Library (`vitest`, `@testing-library/react`, `@testing-library/jest-dom`) for unit and component tests. Playwright (`@playwright/test`) for browser end-to-end tests in `e2e/`.
 - No backend, real user accounts, real credentials, payment provider, or real transactions. Do not add any of these without explicit human approval of a scope change.
-- Sign-in and payment flows, if specified, are simulated only. No such flows exist in the current app.
+- Sign-in is simulated in `src/features/onboarding/OnboardingFlow.tsx` (demo username and password fields, no real authentication or credentials). Checkout is simulated in `src/features/checkout/`; there is no payment provider. Any real sign-in or payment needs explicit human approval.
 - Dependencies are pinned in `package-lock.json`. Install with `npm ci`.
 
 ## Commands
@@ -62,6 +62,7 @@ This repository has two parts:
 - Do not claim tests passed unless they were actually run with observed results.
 
 ## Structure
+- Path-scoped rules: `.claude/rules/` (domain, state-and-storage, react-ui, testing, styles, documentation).
 - Agents: `.claude/agents/`
 - Skills: `.claude/skills/`
 - Templates: `.claude/templates/`
